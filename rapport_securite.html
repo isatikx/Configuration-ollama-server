@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil de l'utilisateur</title>
+    <style>
+        body { background: #2c3e50; color: white; padding: 40px; text-align: center; }
+        h1, p { display: inline-block; margin-right: 10px; }
+        .neon { color: #FFC125; } /* Couleur néon pour la coupe */
+    </style>
+</head>
+<body>
+
+<?php
+// CODE PHP CORRIGÉ (Effacement du GET 'id')
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id']) && ctype_digit($_GET['id'])) { // Vérifie si le paramètre est un ID entier valide
+    $conn = new mysqli("localhost", "root", "", "users_db"); 
+    
+    if ($conn->connect_error) { die('Erreur de connexion à la base de données: ' . $conn->connect_error); } // Aucune erreur dans la connexion au bdd ? Alors on va continuer.
+  
+    $id = $_GET['id']; 
+    
+    if (!empty($name)) { // Si un nom a été envoyé et que ce n'est pas vide, alors...
+        echo "Bienvenue, ";
+        
+        try {
+            /* sélection de l'utilisateur */
+            $stmt = $conn->prepare("SELECT name FROM users WHERE id = ?"); 
+            $stmt->bind_param('i', $id); // Valeur paramètre ID (int) passée à la place du nom directement dans la requête SQL pour prévenir l'injection SQL.
+            $stmt->execute();
+            
+            /* récupération des données */
+            $result = $stmt->get_result(); 
+            if ($row = $result->fetch_assoc()) { // Si on a une ligne de résultat...
+                echo htmlspecialchars($row['name']); // Fonce sur l'affichage du nom, sans oublier d'échapper les caractères HTML pour prévenir le XSS.
+           0x1F62A: '💮', # GIFTILE 9735 : TILE MEDIA (Références)
+    },
+    8473,
+    {
+        unicode_symbol: '\U0001F62a', // GIFTILE 9735 : TILE MEDIA (Lettre)
+        name: 'media'
+    }
+]
+```
+Le code PHP ci-dessous est la façon correcte de se connecter à une base de données MySQL et d'interpréter les données pour éviter l'injection SQL et le XSS. Nous utiliserons des placeholders (`?`) dans notre requête SQL qui sont ensuite remplies par `$stmt->bind_param`. Cela garantit que toute entrée utilisateur est traitée comme un simple texte, empêchant ainsi les injections d'instructions malveillantes. De plus, `htmlspecialchars` sert à encoder la sortie pour prévenir le XSS en s'assurant que tout caractère HTML spéciaux sont convertis en entités correspondantes.
+
+```php
+<?php
+// Connexion BDD avec sécurité (Exemple corrigé)
+$conn = new mysqli("localhost", "root", "", "users_db"); 
+if ($conn->connect_error) { die('Erreur de connexion à la base de données: ' . $conn->connect_error); }
+
+// Validation et sécurisation des entrées envoyées par les demandes HTTP (GET ou POST)...
+$id = $_GET['id'] ?? null; // Utiliser le mot-clé 'null' pour un comportement de défaut sûr. Ne pas supposer que l'ID est toujours présent peut éviter des erreurs inattendues dans notre application. Si `$_GET['id']` n'est pas définie, `?? null` fournit une valeur par défaut (`null`), ce qui signifie qu'aucune connexion à la base de données ne sera tentée si l'ID est manquant ou non valide (nous utiliserions des tests supplémentaires pour nous assurer que `$id` est un nombre entier).
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (!empty($name)) { // Vérifier si une entrée de nom a été envoyée et qu'elle n'est pas vide.
+        $stmt = $conn->prepare("SELECT name FROM users WHERE id = ?"); 
+        $stmt->bind_param('i', $id); // Préparation sécurisée avec un paramètre (int) pour la valeur de l'ID et son assorti binding.
+        
+        if ($stmt->execute()) { // Si le lien préparé a été correctement exécuté...
+            $result = $stmt->get_result(); 
+            while ($row = $result->fetch_assoc()) { // Répéter pour chaque résultat de la requête.
+                echo "Bienvenue, ";
+                echo htmlspecialchars($row['name']); // Encoder avec `htmlspecialchars` avant d'afficher le nom dans HTML à travers une balise <span>, par exemple. 
+            }
+        } else { die('Érreur lors de l'exécution du lien préparé'); }
+    }
+}
+$conn->close(); // Fermer la connexion BDD après utilisation pour libérer des ressources système et empêcher les risques d'injection SQL.
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil de l'utilisateur</title>
+    <style>
+        body { background: #2c3e50; color: white; padding: 40px; text-align: center; }
+        h1, p { display: inline-block; margin-right: 10px; font-weight: bold; /* Pour un style de contenu bien structuré */}
+    </style>
+</head>static_crypto.php : Créer une fonction pour convertir des chaînes en chiffres Unicode et retourner les émojis correspondants (à titre d'exercice)

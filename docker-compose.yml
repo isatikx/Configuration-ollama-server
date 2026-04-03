@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  web-app:
+    image: php:8.2-apache
+    container_name: robots_php
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+  chat-python:
+    image: python:3.11-slim
+    container_name: robots_chat
+    volumes:
+      - .:/app
+    working_dir: /app
+    # Installe les dépendances au démarrage et garde le conteneur actif
+    command: sh -c "pip install requests flask && tail -f /dev/null"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
